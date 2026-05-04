@@ -1,0 +1,154 @@
+/* ESTILOS GENERALES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ffffff;
+    font-family: 'Arial', sans-serif;
+    color: #313131;
+}
+
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* CABECERA Y BUSCADOR */
+.cabecera h1 {
+    color: #919191;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.barra-busqueda {
+    background-color: #313131;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.barra-busqueda input, 
+.barra-busqueda select {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.btn-buscar {
+    background-color: #ee6b2f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-json {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* CUADRÍCULA DE 4 COLUMNAS (Igual a la imagen) */
+.grid-pokemon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* DISEÑO DE LA TARJETA */
+.tarjeta {
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.imagen-contenedor {
+    background-color: #f2f2f2; /* Fondo gris de la imagen */
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.imagen-contenedor img {
+    width: 100%;
+    max-width: 200px;
+}
+
+.info-pokemon {
+    padding: 0 5px;
+}
+
+.numero-id {
+    color: #919191;
+    font-weight: bold;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.nombre-pokemon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+    color: #313131;
+}
+
+/* ETIQUETAS DE TIPO (Píldoras de colores) */
+.tipos {
+    display: flex;
+    gap: 5px;
+}
+
+.tipo {
+    font-size: 12px;
+    padding: 3px 15px;
+    border-radius: 3px;
+    color: white;
+    text-transform: capitalize;
+    text-align: center;
+    width: 80px;
+}
+
+/* COLORES DE LOS TIPOS */
+.planta { background-color: #9bcc50; color: #313131; }
+.veneno { background-color: #b97fc9; }
+.fuego { background-color: #fd7d24; }
+.agua { background-color: #4592c4; }
+.bicho { background-color: #729f3f; }
+.normal { background-color: #a4acaf; color: #313131; }
+.electrico { background-color: #eed535; color: #313131; }
+.tierra { background: linear-gradient(180deg, #f7de3f 50%, #ab9842 50%); color: #313131; }
+.hada { background-color: #fdb9e9; color: #313131; }
+.lucha { background-color: #d56723; }
+.psiquico { background-color: #f366b9; }
+.roca { background-color: #a38c21; }
+.volador { background: linear-gradient(180deg, #3dc7ef 50%, #bdb9b8 50%); color: #313131; }
+.fantasma { background-color: #7b62a3; }
+.hielo { background-color: #51c4e7; color: #313131; }
+.dragon { background: linear-gradient(180deg, #53a4cf 50%, #f16e57 50%); }
+.siniestro { background-color: #707070; }
+.acero { background-color: #9eb7b8; color: #313131; }

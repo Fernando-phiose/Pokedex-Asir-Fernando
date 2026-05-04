@@ -1,0 +1,103 @@
+/* RESET Y GENERAL */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background-color: #000; color: #fff; font-family: Arial, sans-serif; }
+a { color: #8ab6d6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+/* CABECERA */
+.main-title { text-align: center; color: #e8d77d; font-size: 38px; margin-bottom: 20px; }
+.header-content { display: flex; justify-content: center; align-items: center; gap: 40px; margin-bottom: 20px; }
+.rotom-container img { width: 100px; }
+
+/* TARJETA PRINCIPAL */
+.pokedex-card { border: 2px solid #4a7bb0; background-color: #001f5b; }
+
+.card-header { 
+    background: #333; 
+    padding: 15px; 
+    border-bottom: 4px solid #e1c12f; 
+    display: flex; 
+    align-items: center;
+}
+.card-header h2 { font-size: 28px; text-transform: uppercase; }
+.card-header h2 span { color: #fbd743; margin-right: 15px; }
+
+.card-nav { 
+    background-color: #1c4d82; 
+    padding: 10px 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    border-bottom: 1px solid #4a7bb0;
+}
+
+/* CUERPO */
+.card-body { display: grid; grid-template-columns: 320px 1fr; }
+
+/* COLUMNA IZQUIERDA: IMAGEN Y MEGA */
+.image-column { 
+    padding: 20px; 
+    border-right: 1px solid #4a7bb0; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    background: linear-gradient(to bottom, #002b7a, #001f5b);
+}
+
+.main-poke-img { 
+    width: 250px; 
+    height: 250px; 
+    object-fit: contain;
+    background-color: #fff; /* Fondo blanco interno tipo cromo */
+    border: 3px solid #ceaa73;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.mega-section {
+    margin-top: 20px;
+    text-align: center;
+    width: 100%;
+}
+.mega-title { color: #fbd743; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
+.mega-box { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+.mega-item { font-size: 11px; text-align: center; }
+.mega-item img { width: 80px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); }
+
+/* COLUMNA DERECHA: TABLAS */
+.data-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #4a7bb0; }
+.data-section { border-right: 1px solid #4a7bb0; }
+.data-section:last-child { border-right: none; }
+.section-header { background-color: #275d95; padding: 5px; font-weight: bold; text-align: center; font-size: 13px; }
+.data-content { padding: 10px; font-size: 12px; }
+.data-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+
+/* EVOLUCIONES */
+.evolution-section { padding: 15px; }
+.evo-container { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 30px; 
+    padding: 20px 0;
+}
+.evo-item { text-align: center; }
+.evo-item img { width: 70px; height: 70px; }
+.evo-arrow { color: #fff; font-weight: bold; font-size: 20px; }
+
+/* TIPOS */
+.badge-tipo { 
+    padding: 2px 8px; 
+    border-radius: 10px; 
+    font-size: 10px; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    border: 1px solid rgba(0,0,0,0.2);
+    color: #fff;
+}
+.tipo-grass { background-color: #9bcc50; color: #000; }
+.tipo-poison { background-color: #b97fc9; }
+.tipo-fire { background-color: #fd7d24; }
+.tipo-water { background-color: #4592c4; }
+/* ... (puedes añadir más colores de tipos aquí) */

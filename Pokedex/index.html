@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéDex Regional (Kanto & Johto)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: #000; 
+            color: #fff; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 20px; 
+        }
+
+        h1 { 
+            text-align: center; 
+            font-size: 3.5rem; 
+            color: #e8d77d; 
+            margin: 20px 0; 
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(232, 215, 125, 0.3);
+        }
+
+        /* Controles centrados */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(74, 123, 176, 0.3);
+        }
+
+        .search-input, .filter-select { 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: 1px solid #4a7bb0; 
+            background: #111; 
+            color: #fff; 
+            outline: none;
+        }
+        
+        .search-input { width: 300px; }
+
+        .btn-action { 
+            padding: 12px 25px; 
+            border-radius: 8px; 
+            border: none; 
+            background: #1c4d82; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        .btn-action:hover { background: #275d95; transform: scale(1.05); }
+
+        /* Grid de 3 en 3 */
+        .pokemon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pokemon-card {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pokemon-card:hover {
+            border-color: #e8d77d;
+            background: #111;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(232, 215, 125, 0.1);
+        }
+
+        /* Etiquetas */
+        .legendary-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .gen-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #1c4d82;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .pokemon-card img { width: 180px; height: 180px; object-fit: contain; }
+        .id-label { color: #888; font-size: 0.9rem; margin-top: 15px; }
+        .name-label { font-size: 1.6rem; margin: 10px 0; text-transform: uppercase; letter-spacing: 1px; }
+
+        @media (max-width: 992px) { .pokemon-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 650px) { .pokemon-grid { grid-template-columns: 1fr; } .search-input { width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <h1>PokéDex Regional</h1>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Nombre o número...">
+        
+        <select id="rarityFilter" class="filter-select">
+            <option value="all">Todos los Pokémon</option>
+            <option value="legendary">Legendarios</option>
+            <option value="mythical">Singulares</option>
+            <option value="normal">Normales</option>
+        </select>
+
+        <button class="btn-action" onclick="filtrar()">FILTRAR / BUSCAR</button>
+    </div>
+
+    <div class="pokemon-grid" id="pokemonContainer">
+        <!-- Cargando... -->
+    </div>
+
+    <script>
+        let allPokemonData = [];
+
+        async function cargarDataInicial() {
+            const container = document.getElementById('pokemonContainer');
+            container.innerHTML = "<p style='text-align:center; grid-column: 1/4;'>Sincronizando base de datos regional (Generaciones 1 y 2)...</p>";
+            
+            try {
+                // Cargamos hasta el 251 (Johto)
+                // Usamos un array de promesas para que cargue mucho más rápido
+                const promesas = [];
+                for (let i = 1; i <= 251; i++) {
+                    promesas.push(
+                        fetch(`https://pokeapi.co/api/v2/pokemon/${i}`).then(res => res.json())
+                    );
+                }
+
+                const resultados = await Promise.all(promesas);
+
+                // Ahora obtenemos los datos de especie para cada uno (necesario para legendarios)
+                for (let p of resultados) {
+                    const resSp = await fetch(p.species.url);
+                    const sp = await resSp.json();
+
+                    allPokemonData.push({
+                        ...p,
+                        is_legendary: sp.is_legendary,
+                        is_mythical: sp.is_mythical,
+                        generation: p.id <= 151 ? 'GEN 1' : 'GEN 2'
+                    });
+                }
+
+                renderList(allPokemonData);
+            } catch (e) {
+                console.error("Error:", e);
+                container.innerHTML = "<p style='text-align:center; grid-column: 1/4; color: red;'>Error al conectar con el servidor.</p>";
+            }
+        }
+
+        function renderList(lista) {
+            const container = document.getElementById('pokemonContainer');
+            container.innerHTML = "";
+
+            lista.forEach(p => {
+                const card = document.createElement('a');
+                card.href = `detalle.html?id=${p.id}`;
+                card.className = 'pokemon-card';
+                
+                let badge = "";
+                if(p.is_legendary) badge = '<div class="legendary-badge">Legendario</div>';
+                if(p.is_mythical) badge = '<div class="legendary-badge" style="background:#00fbff">Singular</div>';
+
+                card.innerHTML = `
+                    <div class="gen-badge">${p.generation}</div>
+                    ${badge}
+                    <img src="${p.sprites.other['official-artwork'].front_default}" alt="${p.name}">
+                    <div class="id-label">N.º ${p.id.toString().padStart(4, '0')}</div>
+                    <div class="name-label">${p.name}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            if(lista.length === 0) {
+                container.innerHTML = "<p style='text-align:center; grid-column: 1/4;'>No se encontraron Pokémon con esos criterios.</p>";
+            }
+        }
+
+        function filtrar() {
+            const term = document.getElementById('searchInput').value.toLowerCase().trim();
+            const rarity = document.getElementById('rarityFilter').value;
+
+            const filtrados = allPokemonData.filter(p => {
+                const coincideNombre = p.name.includes(term) || p.id.toString() === term;
+                let coincideRarity = true;
+
+                if(rarity === 'legendary') coincideRarity = p.is_legendary;
+                else if(rarity === 'mythical') coincideRarity = p.is_mythical;
+                else if(rarity === 'normal') coincideRarity = !p.is_legendary && !p.is_mythical;
+
+                return coincideNombre && coincideRarity;
+            });
+
+            renderList(filtrados);
+        }
+
+        // Ejecutar carga al iniciar
+        cargarDataInicial();
+    </script>
+</body>
+</html>
